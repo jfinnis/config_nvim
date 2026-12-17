@@ -188,6 +188,11 @@ return {
             vim.api.nvim_create_autocmd('FileType', {
                 pattern = 'norg',
                 callback = function()
+                    -- .norg format has no line-comment leaders, this prevents
+                    -- hitting enter on a `*` heading from making a new line
+                    -- starting with `*`
+                    vim.bo.comments = ''
+
                     -- don't expand concealed links unless you're in insert mode
                     vim.opt.concealcursor = 'nc'
 
